@@ -1,0 +1,6 @@
+[
+  { "id": "r-fresh", "candidateId": "c-1", "receivedAtMs": 1000, "respondedAtMs": 1850, "score": 82 },
+  { "id": "r-silent", "candidateId": "c-2", "receivedAtMs": 1000, "respondedAtMs": null, "score": null },
+  { "id": "r-late", "candidateId": "c-3", "receivedAtMs": 1000, "respondedAtMs": 3500, "score": 64 },
+  { "id": "r-garbage", "candidateId": "c-4", "receivedAtMs": 1000, "respondedAtMs": 1100, "score": 250 }
+]

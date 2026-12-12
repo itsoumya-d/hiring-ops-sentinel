@@ -1,0 +1,12 @@
+{"name": "fresh-at-min-score", "reading": {"id": "r1", "receivedAtMs": 1000, "respondedAtMs": 1100, "score": 0, "candidateId": "c-1"}, "expected": "fresh"}
+{"name": "fresh-at-max-score", "reading": {"id": "r2", "receivedAtMs": 1000, "respondedAtMs": 1200, "score": 100, "candidateId": "c-2"}, "expected": "fresh"}
+{"name": "fresh-at-late-boundary", "reading": {"id": "r3", "receivedAtMs": 1000, "respondedAtMs": 2000, "score": 55, "candidateId": "c-3"}, "expected": "fresh"}
+{"name": "fresh-normal", "reading": {"id": "r4", "receivedAtMs": 1000, "respondedAtMs": 1900, "score": 87, "candidateId": "c-4"}, "expected": "fresh"}
+{"name": "silent-null-response", "reading": {"id": "r5", "receivedAtMs": 1000, "respondedAtMs": null, "score": null, "candidateId": "c-5"}, "expected": "silent"}
+{"name": "silent-missing-response", "reading": {"id": "r6", "receivedAtMs": 1000, "candidateId": "c-6"}, "expected": "silent"}
+{"name": "late-over-budget", "reading": {"id": "r7", "receivedAtMs": 1000, "respondedAtMs": 2500, "score": 70, "candidateId": "c-7"}, "expected": "late"}
+{"name": "late-over-timeout", "reading": {"id": "r8", "receivedAtMs": 1000, "respondedAtMs": 11001, "score": 70, "candidateId": "c-8"}, "expected": "late"}
+{"name": "garbage-null-score", "reading": {"id": "r9", "receivedAtMs": 1000, "respondedAtMs": 1100, "score": null, "candidateId": "c-9"}, "expected": "garbage"}
+{"name": "garbage-score-out-of-range", "reading": {"id": "r10", "receivedAtMs": 1000, "respondedAtMs": 1100, "score": 120, "candidateId": "c-10"}, "expected": "garbage"}
+{"name": "garbage-score-wrong-type", "reading": {"id": "r11", "receivedAtMs": 1000, "respondedAtMs": 1100, "score": "high", "candidateId": "c-11"}, "expected": "garbage"}
+{"name": "garbage-response-before-receipt", "reading": {"id": "r12", "receivedAtMs": 900, "respondedAtMs": 500, "score": 50, "candidateId": "c-12"}, "expected": "garbage"}

@@ -1,0 +1,35 @@
+{
+  "country": "sg",
+  "name": "Singapore",
+  "checked_on": "2026-12-12",
+  "rules": [
+    {
+      "id": "sg-reading-timeout",
+      "decides": "How long an AI matching or chat reading may stay unanswered before it is treated as silent and paged (operating budget of this repo, following human-oversight guidance)",
+      "values": { "timeoutMs": 10000 },
+      "source_url": "https://www.imda.gov.sg/resources/press-releases-factsheets-and-speeches/factsheets/2020/ai-governance-framework",
+      "checked_on": "2026-12-12"
+    },
+    {
+      "id": "sg-reading-late-budget",
+      "decides": "How long a answered reading may take before it is late and the AI-service owner is alerted (operating budget of this repo)",
+      "values": { "lateMs": 1000 },
+      "source_url": "https://www.imda.gov.sg/resources/press-releases-factsheets-and-speeches/factsheets/2020/ai-governance-framework",
+      "checked_on": "2026-12-12"
+    },
+    {
+      "id": "sg-score-range",
+      "decides": "The range a matching score must fall in to be usable; anything else is garbage and is discarded, never shown (operating policy of this repo)",
+      "values": { "minScore": 0, "maxScore": 100 },
+      "source_url": "https://www.imda.gov.sg/resources/press-releases-factsheets-and-speeches/factsheets/2020/ai-governance-framework",
+      "checked_on": "2026-12-12"
+    },
+    {
+      "id": "sg-candidate-data-notice",
+      "decides": "Candidate data shown to employers must be limited to what was collected with notice and consent; alerts therefore carry ids and actions, never raw candidate payloads",
+      "values": { "alertsIncludeRawPayload": 0 },
+      "source_url": "https://www.pdpc.gov.sg/help-and-resources/2020/01/model-ai-governance-framework",
+      "checked_on": "2026-12-12"
+    }
+  ]
+}

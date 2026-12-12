@@ -1,0 +1,29 @@
+{
+  "checked_on": "2026-12-12",
+  "sources": [
+    {
+      "pack": "sg",
+      "url": "https://www.imda.gov.sg/resources/press-releases-factsheets-and-speeches/factsheets/2020/ai-governance-framework",
+      "authority": "Infocomm Media Development Authority (IMDA) Singapore",
+      "scope": "Model AI Governance Framework - human oversight and incident response for AI readings",
+      "checked_on": "2026-12-12",
+      "hash": null
+    },
+    {
+      "pack": "sg",
+      "url": "https://www.pdpc.gov.sg/help-and-resources/2020/01/model-ai-governance-framework",
+      "authority": "Personal Data Protection Commission Singapore (PDPC)",
+      "scope": "Model AI Governance Framework - data minimisation in alerts",
+      "checked_on": "2026-12-12",
+      "hash": null
+    },
+    {
+      "pack": "us",
+      "url": "https://www.nist.gov/itl/ai-risk-management-framework",
+      "authority": "National Institute of Standards and Technology (NIST)",
+      "scope": "AI Risk Management Framework - monitoring and incident response for AI services",
+      "checked_on": "2026-12-12",
+      "hash": null
+    }
+  ]
+}
