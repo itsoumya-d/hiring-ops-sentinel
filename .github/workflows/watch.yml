@@ -1,0 +1,39 @@
+name: Source watch
+
+on:
+  schedule:
+    - cron: "0 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Check official sources (never fails on a dead page)
+        run: node scripts/watch.ts
+      - name: Commit watch updates
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add watch sources.lock.json
+          if ! git diff --cached --quiet; then
+            git commit -m "watch: update source hashes and reports for $(date -u +%F)"
+            git push
+          fi
+      - name: Open issue for human review
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if ls watch/*/"$(date -u +%F)".json >/dev/null 2>&1; then
+            gh issue create \
+              --title "Source changed: watch reports for $(date -u +%F)" \
+              --body "Review the dated reports under watch/<pack>/$(date -u +%F).json and update packs/*/rules.json yourself if needed. The watcher never edits rules."
+          fi
