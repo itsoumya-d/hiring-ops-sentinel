@@ -1,8 +1,11 @@
 {
-  "generated_on": "2026-12-18",
+  "generated_on": "2026-12-19",
   "packs": {
     "sg": {
-      "latest_change_date": "2026-12-18"
+      "latest_change_date": "2026-12-19"
+    },
+    "us": {
+      "latest_change_date": "2026-12-19"
     }
   }
 }
