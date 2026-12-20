@@ -67,3 +67,8 @@ A GitHub Actions workflow runs daily at 06:00 UTC (and on demand): `scripts/watc
 ## Stack and why
 
 TypeScript on Node with `node:test` and zero runtime dependencies for the evaluator, packs and CLI (the web/Node stack of the hiring platforms this serves), and Java 17 + JUnit 5 for the bounded queue, where capacity, eviction and the conservation invariant are cheapest to prove with JVM property tests alongside a JVM backend. Rules live as JSON data with a `source_url` per rule, so a new market is a new pack file, never new code.
+
+## Paired with `entity-embed-eval`
+
+Together, `entity-embed-eval` and `hiring-ops-sentinel` pair calibrated entity-match similarity scoring with this CLI reading guard (`fresh`, `silent`, `late`, `garbage`) so stalled, late, or malformed readings are quarantined before downstream intake (`8/12` -> `12/12` across the 12-case fixture).
+Run: `python3 ../entity-embed-eval/integrations/hiring-ops-sentinel/example.py --sentinel-dir .`
