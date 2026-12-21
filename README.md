@@ -72,3 +72,13 @@ TypeScript on Node with `node:test` and zero runtime dependencies for the evalua
 
 Together, `entity-embed-eval` and `hiring-ops-sentinel` pair calibrated entity-match similarity scoring with this CLI reading guard (`fresh`, `silent`, `late`, `garbage`) so stalled, late, or malformed readings are quarantined before downstream intake (`8/12` -> `12/12` across the 12-case fixture).
 Run: `python3 ../entity-embed-eval/integrations/hiring-ops-sentinel/example.py --sentinel-dir .`
+
+## Untrusted Agent Sandbox Gate (`src/sandbox_gate.ts`)
+
+`evaluateSandboxRun(spec, policy, runtimeProbe)` validates untrusted agent code executions before running or merging in an SDLC pipeline: binary allowlist, blocked shell/destructive patterns, egress host allowlist (rejects `*`), write-root scoping (rejects `..` and secret paths), secret env-key filtering, finite `timeoutMs`/`memoryMb` caps, and fail-closed `runtimeProbe` health checks.
+
+```bash
+node src/sandbox_gate.ts && node --test tests/sandbox_gate.test.ts
+```
+
+Measured on the 12-case fixed suite: allow-all baseline **3 / 12** -> `evaluateSandboxRun` **12 / 12** (`7 / 7` tests passing). Limits: pre-execution static policy check with an injectable probe; does not spawn OS containers, seccomp filters, or live network firewalls.
