@@ -82,3 +82,13 @@ node src/sandbox_gate.ts && node --test tests/sandbox_gate.test.ts
 ```
 
 Measured on the 12-case fixed suite: allow-all baseline **3 / 12** -> `evaluateSandboxRun` **12 / 12** (`7 / 7` tests passing). Limits: pre-execution static policy check with an injectable probe; does not spawn OS containers, seccomp filters, or live network firewalls.
+
+## Self-Service Golden Path Scaffolder (`src/golden_path.ts`)
+
+`scaffoldGoldenPath(spec, existingPaths?)`, `writeGoldenPath(spec, outputDir, writer?)`, and `runGoldenPathEval()` generate deterministic service bundles (`service.yaml`, least-privilege cached/sharded `.github/workflows/ci.yml` with flaky-test retry and concurrency cancellation, non-root `Dockerfile`, and optional `deploy/argocd-application.yaml`) with collision checks and typed `GoldenPathError` remediation messages.
+
+```bash
+node src/golden_path.ts && node --test tests/golden_path.test.ts
+```
+
+Measured on the 12-case fixed suite: naive minimal scaffold **3 / 12** -> `scaffoldGoldenPath` **12 / 12** (`7 / 7` tests passing). Limits: generates local files and manifests without creating remote Git repositories, Argo CD clusters, or cloud IAM bindings.
