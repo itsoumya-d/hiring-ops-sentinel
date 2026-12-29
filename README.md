@@ -92,3 +92,13 @@ node src/golden_path.ts && node --test tests/golden_path.test.ts
 ```
 
 Measured on the 12-case fixed suite: naive minimal scaffold **3 / 12** -> `scaffoldGoldenPath` **12 / 12** (`7 / 7` tests passing). Limits: generates local files and manifests without creating remote Git repositories, Argo CD clusters, or cloud IAM bindings.
+
+## Native core (Go)
+
+`go/classifyreading` is the Go version of `classifyReading` in `src/classify.ts`. It classifies one JSON AI reading payload as `fresh`, `silent`, `late`, or `garbage` against a `ReadingProfile` with explicit sentinel errors for invalid JSON, invalid bounds, and float overflow.
+
+Why native: It runs without a Node runtime, uses only the Go standard library, and turns non-finite profile bounds or timestamp overflow into explicit errors.
+
+Run its tests: `cd go && go test -race ./...`
+
+Parity: the Go code and the original give the same answer on all 16 cases of `fixtures/classifyreading.json`, which `scripts/native_fixtures.mjs` writes by running the original.

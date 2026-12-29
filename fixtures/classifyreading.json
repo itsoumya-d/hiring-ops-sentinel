@@ -1,0 +1,386 @@
+{
+  "unit": "classifyreading",
+  "source": "src/classify.ts:classifyReading",
+  "cases": [
+    {
+      "name": "fresh_fast_mid_score",
+      "args": [
+        {
+          "id": "r-101",
+          "receivedAtMs": 1000,
+          "respondedAtMs": 1250,
+          "score": 0.72
+        },
+        {
+          "timeoutMs": 5000,
+          "lateMs": 1500,
+          "minScore": 0,
+          "maxScore": 1
+        }
+      ],
+      "expected": {
+        "id": "r-101",
+        "kind": "fresh",
+        "latencyMs": 250,
+        "reason": "answered in 250 ms with score 0.72",
+        "action": "none"
+      }
+    },
+    {
+      "name": "fresh_at_late_boundary",
+      "args": [
+        {
+          "id": "r-102",
+          "receivedAtMs": 2000,
+          "respondedAtMs": 3500,
+          "score": 0.5
+        },
+        {
+          "timeoutMs": 5000,
+          "lateMs": 1500,
+          "minScore": 0,
+          "maxScore": 1
+        }
+      ],
+      "expected": {
+        "id": "r-102",
+        "kind": "fresh",
+        "latencyMs": 1500,
+        "reason": "answered in 1500 ms with score 0.5",
+        "action": "none"
+      }
+    },
+    {
+      "name": "silent_null_response",
+      "args": [
+        {
+          "id": "r-103",
+          "receivedAtMs": 3000,
+          "respondedAtMs": null,
+          "score": 0.8
+        },
+        {
+          "timeoutMs": 5000,
+          "lateMs": 1500,
+          "minScore": 0,
+          "maxScore": 1
+        }
+      ],
+      "expected": {
+        "id": "r-103",
+        "kind": "silent",
+        "latencyMs": null,
+        "reason": "no response after receipt at 3000",
+        "action": "retry the reading, and page the AI-service owner if it stays silent for another 5000 ms"
+      }
+    },
+    {
+      "name": "silent_missing_response",
+      "args": [
+        {
+          "id": "r-104",
+          "receivedAtMs": 4000
+        },
+        {
+          "timeoutMs": 5000,
+          "lateMs": 1500,
+          "minScore": 0,
+          "maxScore": 1
+        }
+      ],
+      "expected": {
+        "id": "r-104",
+        "kind": "silent",
+        "latencyMs": null,
+        "reason": "no response after receipt at 4000",
+        "action": "retry the reading, and page the AI-service owner if it stays silent for another 5000 ms"
+      }
+    },
+    {
+      "name": "late_over_budget",
+      "args": [
+        {
+          "id": "r-105",
+          "receivedAtMs": 1000,
+          "respondedAtMs": 3200,
+          "score": 0.6
+        },
+        {
+          "timeoutMs": 5000,
+          "lateMs": 1500,
+          "minScore": 0,
+          "maxScore": 1
+        }
+      ],
+      "expected": {
+        "id": "r-105",
+        "kind": "late",
+        "latencyMs": 2200,
+        "reason": "2200 ms over the 1500 ms latency budget",
+        "action": "keep the result but alert the AI-service owner: 2200 ms over the 1500 ms budget"
+      }
+    },
+    {
+      "name": "late_over_timeout",
+      "args": [
+        {
+          "id": "r-106",
+          "receivedAtMs": 1000,
+          "respondedAtMs": 7500,
+          "score": 0.9
+        },
+        {
+          "timeoutMs": 2000,
+          "lateMs": 500,
+          "minScore": 0.2,
+          "maxScore": 0.95
+        }
+      ],
+      "expected": {
+        "id": "r-106",
+        "kind": "late",
+        "latencyMs": 6500,
+        "reason": "timed out: 6500 ms exceeds the 2000 ms response budget",
+        "action": "alert the AI-service owner now: 6500 ms is past the 2000 ms timeout"
+      }
+    },
+    {
+      "name": "empty_missing_id_and_whitespace",
+      "args": [
+        {
+          "id": "   ",
+          "receivedAtMs": 1000,
+          "respondedAtMs": 1100,
+          "score": 0.4
+        },
+        {
+          "timeoutMs": 5000,
+          "lateMs": 1500,
+          "minScore": 0,
+          "maxScore": 1
+        }
+      ],
+      "expected": {
+        "id": "(missing id)",
+        "kind": "fresh",
+        "latencyMs": 100,
+        "reason": "answered in 100 ms with score 0.4",
+        "action": "none"
+      }
+    },
+    {
+      "name": "zero_latency_and_min_score",
+      "args": [
+        {
+          "id": "r-zero",
+          "receivedAtMs": 5000,
+          "respondedAtMs": 5000,
+          "score": 0
+        },
+        {
+          "timeoutMs": 5000,
+          "lateMs": 1500,
+          "minScore": 0,
+          "maxScore": 1
+        }
+      ],
+      "expected": {
+        "id": "r-zero",
+        "kind": "fresh",
+        "latencyMs": 0,
+        "reason": "answered in 0 ms with score 0",
+        "action": "none"
+      }
+    },
+    {
+      "name": "limit_max_score_exact",
+      "args": [
+        {
+          "id": "r-lim",
+          "receivedAtMs": 1000,
+          "respondedAtMs": 1500,
+          "score": 0.95
+        },
+        {
+          "timeoutMs": 2000,
+          "lateMs": 500,
+          "minScore": 0.2,
+          "maxScore": 0.95
+        }
+      ],
+      "expected": {
+        "id": "r-lim",
+        "kind": "fresh",
+        "latencyMs": 500,
+        "reason": "answered in 500 ms with score 0.95",
+        "action": "none"
+      }
+    },
+    {
+      "name": "negative_clock_skew",
+      "args": [
+        {
+          "id": "r-neg",
+          "receivedAtMs": 5000,
+          "respondedAtMs": 4500,
+          "score": 0.5
+        },
+        {
+          "timeoutMs": 5000,
+          "lateMs": 1500,
+          "minScore": 0,
+          "maxScore": 1
+        }
+      ],
+      "expected": {
+        "id": "r-neg",
+        "kind": "garbage",
+        "latencyMs": -500,
+        "reason": "response timestamp 4500 precedes receipt 5000",
+        "action": "check clock synchronisation on the producer, discard the reading, and re-request the match"
+      }
+    },
+    {
+      "name": "unicode_trimmed_id",
+      "args": [
+        {
+          "id": "  日本語-é-α  ",
+          "receivedAtMs": 1000,
+          "respondedAtMs": 1400,
+          "score": 0.88
+        },
+        {
+          "timeoutMs": 5000,
+          "lateMs": 1500,
+          "minScore": 0,
+          "maxScore": 1
+        }
+      ],
+      "expected": {
+        "id": "日本語-é-α",
+        "kind": "fresh",
+        "latencyMs": 400,
+        "reason": "answered in 400 ms with score 0.88",
+        "action": "none"
+      }
+    },
+    {
+      "name": "duplicate_score_out_of_range",
+      "args": [
+        {
+          "id": "r-dup",
+          "receivedAtMs": 1000,
+          "respondedAtMs": 1200,
+          "score": 1.5
+        },
+        {
+          "timeoutMs": 5000,
+          "lateMs": 1500,
+          "minScore": 0,
+          "maxScore": 1
+        }
+      ],
+      "expected": {
+        "id": "r-dup",
+        "kind": "garbage",
+        "latencyMs": 200,
+        "reason": "score 1.5 is outside the usable range 0-1",
+        "action": "discard the score, re-request the match, and attach the raw payload to the incident"
+      }
+    },
+    {
+      "name": "invalid_non_object_array",
+      "args": [
+        [
+          1,
+          2,
+          3
+        ],
+        {
+          "timeoutMs": 5000,
+          "lateMs": 1500,
+          "minScore": 0,
+          "maxScore": 1
+        }
+      ],
+      "expected": {
+        "id": "(malformed)",
+        "kind": "garbage",
+        "latencyMs": null,
+        "reason": "reading must be a JSON object",
+        "action": "discard it, re-request the match, and attach the raw payload to the incident"
+      }
+    },
+    {
+      "name": "invalid_received_at_string",
+      "args": [
+        {
+          "id": "r-bad-ts",
+          "receivedAtMs": "1000",
+          "respondedAtMs": 1200,
+          "score": 0.5
+        },
+        {
+          "timeoutMs": 5000,
+          "lateMs": 1500,
+          "minScore": 0,
+          "maxScore": 1
+        }
+      ],
+      "expected": {
+        "id": "r-bad-ts",
+        "kind": "garbage",
+        "latencyMs": null,
+        "reason": "receivedAtMs must be a finite epoch-millisecond number",
+        "action": "fix the producer's timestamp field, discard the reading, and re-request the match"
+      }
+    },
+    {
+      "name": "invalid_responded_at_bool",
+      "args": [
+        {
+          "id": "r-bad-resp",
+          "receivedAtMs": 1000,
+          "respondedAtMs": true,
+          "score": 0.5
+        },
+        {
+          "timeoutMs": 5000,
+          "lateMs": 1500,
+          "minScore": 0,
+          "maxScore": 1
+        }
+      ],
+      "expected": {
+        "id": "r-bad-resp",
+        "kind": "garbage",
+        "latencyMs": null,
+        "reason": "respondedAtMs must be null (no answer yet) or a finite epoch-millisecond number",
+        "action": "fix the producer's timestamp field, discard the reading, and re-request the match"
+      }
+    },
+    {
+      "name": "invalid_missing_score",
+      "args": [
+        {
+          "id": "r-no-score",
+          "receivedAtMs": 1000,
+          "respondedAtMs": 1200
+        },
+        {
+          "timeoutMs": 5000,
+          "lateMs": 1500,
+          "minScore": 0,
+          "maxScore": 1
+        }
+      ],
+      "expected": {
+        "id": "r-no-score",
+        "kind": "garbage",
+        "latencyMs": 200,
+        "reason": "score must be a finite number",
+        "action": "discard the score, re-request the match, and attach the raw payload to the incident"
+      }
+    }
+  ]
+}
